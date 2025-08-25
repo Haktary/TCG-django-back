@@ -1,0 +1,41 @@
+{% load static %}
+<header>
+    <div class="logo">
+        <a href="#"><img src="{% static 'image/logo.jpg' %}" alt="TCG Logo"></a>
+        <span class="kanji">カードショップ</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="#">Card</a>
+                <!-- First Tier Drop Down -->
+               <ul>
+                    {% for name, underSeries in card_series.items %}
+                    <li class="nav-group">
+                        <a href="{% url 'card_products_list_by_serie' serie_name=name %}">{{ name }}</a>
+                        <ul>
+                            {% for underSerie in underSeries %}
+                            <li>
+                                <a href="{% url 'card_products_list_by_under_serie' serie_name=name under_serie=underSerie %}">{{ underSerie }}</a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    {% endfor %}
+               </ul>
+
+
+            </li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="{% url 'login' %}"><i class="fas fa-user"></i> Account</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="search-bar">
+        <input type="text" placeholder="Search...">
+        <button type="submit">Search</button>
+    </div>
+</header>
+

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCG E-Commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}?{% now "U" %}">
+    <link rel="stylesheet" href="{% static 'products.css' %}?{% now "U" %}">
+</head>
+<body>
+    {% include '../header/header.html' %}
+{% block content %}
+<div class="card-type-listing">
+    {% for card_type in card_types %}
+        <div class="card-type-card">
+            <div class="card-type-image">
+                <img src="/static{{ card_type.image_small.url|cut:"tcg/templates/" }}" alt="{{ card_type.serie }}">
+            </div>
+            <div class="card-type-info">
+                <h2 class="card-type-title">{{ card_type.serie.name }}</h2>
+                <p class="card-type-description">{{ card_type.description }}</p>
+                <a href="{% url 'card_product_detail' card_type.id %}">
+                    <button class="view-products">View Products</button>
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?{% if request.GET.serie_name %}serie_name={{ request.GET.serie_name }}&{% endif %}{% if request.GET.under_serie %}under_serie={{ request.GET.under_serie }}&{% endif %}page=1">&laquo; first</a>
+                <a href="?{% if request.GET.serie_name %}serie_name={{ request.GET.serie_name }}&{% endif %}{% if request.GET.under_serie %}under_serie={{ request.GET.under_serie }}&{% endif %}page={{ page_obj.previous_page_number }}">previous</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?{% if request.GET.serie_name %}serie_name={{ request.GET.serie_name }}&{% endif %}{% if request.GET.under_serie %}under_serie={{ request.GET.under_serie }}&{% endif %}page={{ page_obj.next_page_number }}">next</a>
+                <a href="?{% if request.GET.serie_name %}serie_name={{ request.GET.serie_name }}&{% endif %}{% if request.GET.under_serie %}under_serie={{ request.GET.under_serie }}&{% endif %}page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+{% endif %}
+{% endblock %}
+
+
+
+
+
+
+
+
+</body>
+</html>
+

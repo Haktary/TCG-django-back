@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+    image: django_web
+    command: python3 manage.py runserver 0.0.0.0:8000
+    working_dir: /TCG/TCG
+    volumes:
+      - .:/TCG
+    ports:
+      - 8000:8000
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - db
+
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      POSTGRES_DB: hello_django
+      POSTGRES_USER: hello_django
+      POSTGRES_PASSWORD: hello_django
+    ports:
+      - "5432:5432"
+
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+
+  celery_worker:
+    build:
+      context: .
+    command: celery -A TCG worker -l info
+    working_dir: /TCG/TCG
+    volumes:
+      - .:/TCG
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - db
+
+  celery_beat:
+    build:
+      context: .
+    command: celery -A TCG beat -l info
+    working_dir: /TCG/TCG
+    volumes:
+      - .:/TCG
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - db
+
+  flower:
+    build:
+      context: .
+    command: celery -A TCG flower
+    working_dir: /TCG/TCG
+    ports:
+      - "5557:5555"
+    volumes:
+      - .:/TCG
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - db
+
+volumes:
+  postgres_data:

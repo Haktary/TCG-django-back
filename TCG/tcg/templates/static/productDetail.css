@@ -1,0 +1,85 @@
+/* Styles pour la liste des produits */
+.card-products-listing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+/* Styles pour chaque carte de produit */
+.product-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: calc(25% - 20px); /* Pour afficher 4 cartes par ligne avec un espacement */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+/* Effet au survol pour agrandir la carte */
+.product-card:hover {
+    transform: scale(1.03);
+}
+
+/* Styles pour l'image du produit */
+.product-image {
+    width: 100%;
+    height: 250px; /* Hauteur ajustée pour une meilleure présentation des images */
+    overflow: hidden;
+    display: flex;
+    align-items: center; /* Centrage vertical de l'image */
+    justify-content: center; /* Centrage horizontal de l'image */
+    background-color: #f0f0f0; /* Couleur de fond pour les zones sans image */
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Assure que l'image est entièrement visible sans déformation */
+}
+
+/* Styles pour les informations du produit */
+.product-info {
+    padding: 15px;
+    text-align: center;
+    background-color: #fff;
+}
+
+.product-title {
+    font-size: 1.2em;
+    margin: 0 0 10px;
+    color: #333;
+    font-weight: bold;
+}
+
+.product-rarity, .product-condition, .product-price {
+    margin: 5px 0;
+    color: #666;
+}
+
+.product-price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Styles pour le bouton "Add to Cart" */
+.add-to-cart {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    margin-top: 10px; /* Espacement au-dessus du bouton */
+}
+
+.add-to-cart:hover {
+    background-color: #0056b3;
+}
